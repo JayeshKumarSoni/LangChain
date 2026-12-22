@@ -1,24 +1,29 @@
-import json
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
 
-load_dotenv()
+# Always load .env from the project root
+PROJECT_ROOT = Path(__file__).resolve().parent
+ENV_PATH = PROJECT_ROOT / ".env"
 
-def load_config(config_path: str="config.json") -> dict:
-    with open(config_path,"r") as file:
-        return json.load(file)
+load_dotenv(dotenv_path=ENV_PATH, override=True)
+
 
 def get_llm():
-    config = load_config()
-    provider = config["provider"].lower()
 
-    if provider == "openai":
-        return ChatOpenAI(
-            model = config["openai"]["model"],
-            temperature = config["openai"]["temperature"],
-            max_tokens = config["openai"]["max_tokens"], # type: ignore
-            api_key = os.getenv("OPENAI_API_KEY")
-        )
-    else:
-        raise ValueError("Unsupported provider: {provider}")
+    api_key = os.getenv("OPENAI_API_KEY")
+
+    if not api_key:
+        raise ValueError("OPENAI_API_KEY not found!")
+
+    # Safe diagnostic: do not print the actual API key
+    print("API key loaded:", bool(api_key))
+    print("API key length:", len(api_key))
+    print("API key ending:", api_key[-4:])
+
+    return ChatOpenAI(
+        model="gpt-4o-mini",
+        temperature=0,
+        api_key=api_key
+    )

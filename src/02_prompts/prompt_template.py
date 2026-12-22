@@ -5,7 +5,7 @@ import sys
 # Add the project root to Python's module search path 
 # ----------------------------------------------------
 
-PROJECT_ROOT = Path(__file__).resolve(parnents[2])
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0,str(PROJECT_ROOT))
@@ -19,6 +19,29 @@ def main():
     llm = get_llm()
 
     prompt_template = PromptTemplate(
+        template="""You are an expert in {profession}. Explain the concept of {topic} in simple words. Keep the explanation under {word_limit} words.""",
+        input_variables=["profession","topic","word_limit"]
 
     )
+    prompt = prompt_template.invoke(
+        {
+            "profession":"AI Engineer",
+            "topic":"Vector Databases",
+            "word_limit":100
+        }
+    )
+    print("Formated Prompt:\n")
+    print(prompt.text)
+
+    print_separator()
+    response = llm.invoke(prompt)
+    
+    print("LLM Response:\n")
+    print(response.content)
+
+if __name__ == "__main__":
+    main()
+
+
+
 
