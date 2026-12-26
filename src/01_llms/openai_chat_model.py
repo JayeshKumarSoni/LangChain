@@ -17,7 +17,7 @@ def  chat_with_model() -> None:
 
     llm = get_llm()
 
-    prompt = """Explain what LangChain is in exactly three concise bullet points."""
+    prompt = """What is current time?"""
     print("-"*80)
     print("USER PROMPT\n\n")
     print(prompt.strip()) 

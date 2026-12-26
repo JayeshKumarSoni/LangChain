@@ -41,8 +41,7 @@ def main():
         temperature=0.7
     )
 
-    Prompt = """Explain three advantages of running LLMs locally
-    in exactly three concise bullet points. """
+    Prompt = """What is time now? """
 
     print("-"*80)
     print("USER PROMPT\n\n")
