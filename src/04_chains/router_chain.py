@@ -18,7 +18,7 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnableLambda
 
 def main():
-    print_title("Parallel Chain")
+    print_title("Router Chain")
     llm = get_llm()
 
     science_chain = (PromptTemplate.from_template("Explina the fillowing science concepts:\n\n{query}")
