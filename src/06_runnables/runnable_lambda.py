@@ -25,11 +25,10 @@ def count_word(text):
 def main():
       print_title("Runnable Lambda")
 
-
       uppercase = RunnableLambda(to_uppercase)
       word_count = RunnableLambda(count_word)
 
-      text = "Lang Chain makes it easy to build LLM applications"
+      text = "Lang Chain makes it easy to build LLM applications."
       print(f"Original text:{text}")
       print_separator()
 
